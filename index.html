@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NeuroCalm | Guided breathing</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 1.5rem; background: #102723; color: #f4f4e9; font: 1rem/1.6 system-ui, sans-serif; }
+    main { width: min(100%, 28rem); text-align: center; }
+    h1 { font: 3rem/1.1 Georgia, serif; margin: .3em 0; }
+    .orb { width: 7rem; aspect-ratio: 1; border-radius: 50%; margin: 3rem auto; background: radial-gradient(circle at 30% 25%, #eaf7c4, #86b9a0 55%, #467f75); transition: transform 4s ease-in-out; }
+    .orb[data-phase="in"] { transform: scale(1.2); }
+    .orb[data-phase="out"] { transform: scale(.82); }
+    button { font: inherit; padding: .55rem 1.1rem; border-radius: .4rem; border: 1px solid #bbd3c3; background: #d8ead6; color: #102723; cursor: pointer; }
+    time { display: block; margin: .3rem 0 1.15rem; font-variant-numeric: tabular-nums; }
+    @media (prefers-reduced-motion: reduce) { .orb { transition: none; transform: none !important; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>NeuroCalm</h1>
+    <p>Take a minute to slow down. Breathe at a comfortable pace and stop whenever you like.</p>
+    <div class="orb" aria-hidden="true"></div>
+    <p id="prompt" role="status">Start when you’re ready.</p>
+    <time id="remaining" datetime="PT1M">1:00</time>
+    <button type="button" id="session">Start session</button>
+  </main>
+  <script src="session.js" defer></script>
+</body>
+</html>

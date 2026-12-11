@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f9f7f0">
+  <meta name="description" content="Rehearse a five-person panel interview in an interactive 3D room, on your screen or with a phone and a Cardboard viewer.">
+  <title>NeuroCalm | Interview rehearsal</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%2320392c'/%3E%3Cpath d='M9 24c9 0 8-12 17-12M13 28c9 0 8-12 17-12' fill='none' stroke='%23daf19f' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./session.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top" id="top">
+    <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i></span>NeuroCalm</a>
+    <nav aria-label="Main navigation"><a href="#practice">Practice room</a><a href="#cardboard">Phone VR</a><a href="#about">About</a></nav>
+    <a class="button header-action" href="#practice">Start practicing</a>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <img class="hero-picture" src="./assets/interview-room.webp" alt="" width="1500" height="1000" fetchpriority="high">
+      <div class="hero-copy">
+        <p class="eyebrow">Interview rehearsal</p>
+        <h1 id="hero-title">Take a seat.<br><em>Meet the panel.</em></h1>
+        <p>Rehearse a five-person interview in an immersive 3D room. Hear the questions, try the clock ticking, and answer aloud at your own pace.</p>
+        <div class="hero-actions"><a class="button primary" href="#practice"><span class="play-icon" aria-hidden="true"></span> Enter the room</a><a class="button glass" href="#cardboard">Set up phone VR</a></div>
+      </div>
+      <div class="hero-note">Illustration of the interview scenario</div>
+    </section>
+
+    <section class="wrap practice section" id="practice" aria-labelledby="practice-title">
+      <div class="section-intro"><div><p class="eyebrow">Practice room</p><h2 id="practice-title">Your side of the table.</h2></div><p>Five interviewers ask one question each. Take as much time as you need, then move on when you’re ready.</p></div>
+      <div class="studio">
+        <section class="view" aria-labelledby="viewer-title">
+          <div class="view-top"><h3 id="viewer-title"><span></span> Interview room</h3><p id="scene-mode">Screen mode</p></div>
+          <div class="viewport" id="viewport">
+            <canvas id="room" tabindex="0" aria-label="3D interview room. Drag or use arrow keys to look around." hidden></canvas>
+            <img id="room-poster" class="room-poster" src="./assets/interview-room.webp" alt="Five people seated across a meeting table" width="1500" height="1000" loading="lazy">
+            <div class="vr-divider" aria-hidden="true"></div>
+            <button type="button" id="center-vr" class="vr-center button" hidden>Recenter</button>
+            <button type="button" id="exit-vr" class="vr-exit button" hidden>Exit Cardboard</button>
+            <p id="vr-hint" class="vr-hint" hidden></p>
+            <div id="vr-captions" class="vr-captions" hidden aria-hidden="true"><span></span><span></span></div>
+          </div>
+          <div class="view-bottom"><p id="look-hint">Drag or use arrow keys to look around.</p><button type="button" id="recenter" class="text-button">Recenter view</button></div>
+        </section>
+        <section class="session" aria-labelledby="session-title">
+          <div class="session-header"><h3 id="session-title">Session</h3><output id="elapsed" aria-label="Time elapsed">0:00</output></div>
+          <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="question" aria-live="polite"><p id="question-step">Ready when you are</p><h4 id="question-text">Take a moment to look around.</h4></div>
+          <div class="settings">
+            <label class="switch"><input id="voices" type="checkbox" checked><span>Panel voices</span></label>
+            <label class="switch"><input id="room-tone" type="checkbox" checked><span>Room ambience</span></label>
+            <label class="switch"><input id="clock" type="checkbox"><span>Wall-clock ticking</span></label>
+            <label class="level" for="volume">Volume <input id="volume" type="range" min="0" max="100" value="40"></label>
+          </div>
+          <p class="status" id="session-status" role="status" hidden></p>
+          <div class="controls">
+            <button type="button" id="start" class="button primary">Begin practice</button>
+            <button type="button" id="next" class="button primary" hidden>Next question</button>
+            <button type="button" id="pause" class="button secondary" hidden>Pause</button>
+            <button type="button" id="replay" class="text-button" hidden>Repeat question</button>
+          </div>
+          <button type="button" id="cardboard-toggle" class="button secondary cardboard-button">Enter Cardboard mode</button>
+        </section>
+      </div>
+      <p class="practice-note">You control the pace. Pause whenever you need a break. NeuroCalm does not record your voice or answers.</p>
+    </section>
+
+    <section class="headset section" id="cardboard" aria-labelledby="headset-title">
+      <div class="wrap headset-inner">
+        <div><p class="eyebrow">Phone VR setup</p><h2 id="headset-title">A phone, earphones, and a Cardboard viewer.</h2><a class="button primary" href="#practice">Go to the practice room</a></div>
+        <ol>
+          <li><strong>Open the room on your phone.</strong><span>Use the HTTPS site in a browser with motion sensor support. Connect your earphones and set a comfortable volume.</span></li>
+          <li><strong>Turn your phone sideways.</strong><span>Tap Enter Cardboard mode, allow motion access if asked, then face the panel and tap Recenter view before inserting the phone.</span></li>
+          <li><strong>Stay seated and look around.</strong><span>Look down and hold to advance a question. Look up and hold to pause or resume. Remove the viewer to exit any time.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap about section" id="about" aria-labelledby="about-title">
+      <div><p class="eyebrow">About NeuroCalm</p><h2 id="about-title">Practice the room as well as the answers.</h2></div>
+      <div><p>NeuroCalm began as a student venture exploring accessible phone-based VR for situations like interviews and exams. This prototype focuses on the interview room, with five panelists, spoken prompts where available, and adjustable sound.</p><p>It is a rehearsal tool. You answer out loud, choose when to move on, and can practice on a regular screen without a headset.</p></div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i></span>NeuroCalm</a><p>Student venture · Interview rehearsal</p><a href="#practice">Practice room</a></footer>
+</body>
+</html>
